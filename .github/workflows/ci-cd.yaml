@@ -2,6 +2,8 @@ name: CI/CD
 on:
   push:
     branches: [master]
+  pull_request:
+    branches: [master]
 jobs:
   test:
     runs-on: ubuntu-slim
@@ -16,6 +18,7 @@ jobs:
         run: node --test
   deploy:
     needs: test
+    if: github.event_name == 'push'
     runs-on: ubuntu-slim
     permissions:
       contents: read
